@@ -13,13 +13,9 @@ const state = reactive({
 const loadDemo = (event) => {
   if (state.downloadingExample) return;
   state.downloadingExample = true;
-  fetch(event.target.href)
-    .then((response) => response.arrayBuffer())
-    .then((buffer) => {
-      state.downloadingExample = false;
-      const file = new File([buffer], "shark1.pcapng");
-      manager.openFile(file);
-    });
+  manager.openFileFromUrl(event.target.href).finally(() => {
+    state.downloadingExample = false;
+  });
 };
 
 state.statusText = computed(() => {
@@ -39,27 +35,21 @@ state.statusText = computed(() => {
 <template>
   <div class="welcome-container-wrap">
     <div class="welcome-container">
-      <div class="welcome-bubble">Welcome to Wireview</div>
+      <div class="welcome-bubble">Welcome</div>
 
       <section>
         <h2>About</h2>
         <p>
-          Use Wireview to open and view packet capture files (.pcap, .pcapng,
-          etc) on the web. Wireview is built with Vue.js and powered by
-          Wireshark compiled to WebAssembly.
+          Open and view packet capture files (.pcap, .pcapng, etc) in the
+          browser. This tool is built with Vue.js and powered by Wireshark
+          compiled to WebAssembly.
         </p>
         <p>
           All operations are done on the browser and no data is uploaded to any
           server.
         </p>
         <p>
-          <a
-            href="https://github.com/radiantly/Wireview"
-            target="_blank"
-            class="muted"
-            >View the project source on GitHub.</a
-          >
-          Made possible by the
+          Powered by the
           <a
             href="https://github.com/good-tools/wiregasm"
             target="_blank"
@@ -77,7 +67,7 @@ state.statusText = computed(() => {
         <h2>Open</h2>
         <p v-if="manager.initialized">
           Load successful. Select a file or
-          <a href="/shark1.pcapng" @click.prevent="loadDemo"
+          <a href="shark1.pcapng" @click.prevent="loadDemo"
             >try out an example</a
           >.
         </p>

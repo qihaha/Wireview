@@ -6,7 +6,6 @@ import DefaultLayout from "./components/layouts/DefaultLayout.vue";
 import PacketList from "./components/panes/PacketList.vue";
 import PacketBytes from "./components/panes/PacketBytes.vue";
 import PacketDetails from "./components/panes/PacketDetails.vue";
-import StatusBar from "./components/StatusBar.vue";
 import { manager } from "./globals";
 import Welcome from "./components/Welcome.vue";
 import FindFrameBar from "./components/FindFrameBar.vue";
@@ -48,5 +47,4 @@ onBeforeUnmount(() => {
       </template>
     </DefaultLayout>
   </template>
-  <StatusBar />
 </template>
